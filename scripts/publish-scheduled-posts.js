@@ -4,25 +4,13 @@ const path = require("path");
 const { execFileSync, spawnSync } = require("child_process");
 
 const siteRoot = path.resolve(__dirname, "..");
-const releaseTag = "blog-agendado-2026-11";
+const releaseTag = "blog-agendado-2026-12";
 const posts = [
   {
-    slug: "eletromobilidade-e-robotizacao-a-demanda-que-vem-pela-frente",
-    image: "blog-eletromobilidade-robotizacao-bess.webp",
-    asset: "post-2026-11-13.zip",
-    publishAt: "2026-11-13T08:00:00-03:00"
-  },
-  {
-    slug: "armazenar-energia-e-preparar-o-brasil-para-o-futuro",
-    image: "blog-armazenar-energia-futuro.webp",
-    asset: "post-2026-11-20.zip",
-    publishAt: "2026-11-20T08:00:00-03:00"
-  },
-  {
-    slug: "sistema-bess-evita-prejuizos-a-piscicultura",
-    image: "blog-bess-piscicultura.webp",
-    asset: "post-2026-11-27.zip",
-    publishAt: "2026-11-27T08:00:00-03:00"
+    slug: "seguranca-energetica-preocupacao-que-ultrapassa-o-setor-eletrico",
+    image: "blog-seguranca-energetica-negocios.webp",
+    asset: "post-2026-12-11.zip",
+    publishAt: "2026-12-11T08:00:00-03:00"
   }
 ];
 
@@ -54,7 +42,7 @@ function downloadPost(post, directory) {
 }
 
 async function verifyPublished(duePosts) {
-  const base = "https://mlcnegocios.com.br";
+  const base = "https://www.mlcnegocios.com.br";
   for (let attempt = 1; attempt <= 36; attempt += 1) {
     try {
       const index = await fetch(`${base}/noticias/`, {
@@ -85,8 +73,8 @@ async function verifyPublished(duePosts) {
 async function main() {
   let now = process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date();
   if (!Number.isFinite(now.getTime())) throw new Error("BLOG_NOW inválido.");
-  if (now.getTime() >= Date.parse("2026-12-01T00:00:00-03:00")) {
-    console.log("Agenda de novembro de 2026 encerrada.");
+  if (now.getTime() >= Date.parse("2027-01-01T00:00:00-03:00")) {
+    console.log("Agenda de dezembro de 2026 encerrada.");
     return;
   }
   const upcoming = posts.find((post) => {
