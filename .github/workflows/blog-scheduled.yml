@@ -2,11 +2,11 @@ name: Publicar blogposts agendados
 
 on:
   schedule:
-    # Horários UTC. Em dezembro, 11:00 UTC = 08:00 em São Paulo.
-    # A tentativa das 10:45 aguarda até 08:00; as demais recuperam atrasos do GitHub.
-    - cron: "45 10 11 12 *"
-    - cron: "0,10,20,30,40,50 11 11 12 *"
-    - cron: "0 12 11 12 *"
+    # Horários UTC. Em dezembro, 12:00 UTC = 09:00 em São Paulo.
+    # A tentativa das 11:45 aguarda até 09:00; as demais recuperam atrasos do GitHub.
+    - cron: "45 11 11 12 *"
+    - cron: "0,10,20,30,40,50 12 11 12 *"
+    - cron: "0 13 11 12 *"
   workflow_dispatch:
 
 concurrency:

@@ -10,7 +10,7 @@ const posts = [
     slug: "seguranca-energetica-preocupacao-que-ultrapassa-o-setor-eletrico",
     image: "blog-seguranca-energetica-negocios.webp",
     asset: "post-2026-12-11.zip",
-    publishAt: "2026-12-11T08:00:00-03:00"
+    publishAt: "2026-12-11T09:00:00-03:00"
   }
 ];
 
