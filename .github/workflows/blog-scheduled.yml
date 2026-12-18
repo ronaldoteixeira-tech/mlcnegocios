@@ -2,11 +2,14 @@ name: Publicar blogposts agendados
 
 on:
   schedule:
-    # Horários UTC. Em dezembro, 12:00 UTC = 09:00 em São Paulo.
+    # Horários UTC. Em dezembro e janeiro, 12:00 UTC = 09:00 em São Paulo.
     # A tentativa das 11:45 aguarda até 09:00; as demais recuperam atrasos do GitHub.
-    - cron: "45 11 11 12 *"
-    - cron: "0,10,20,30,40,50 12 11 12 *"
-    - cron: "0 13 11 12 *"
+    - cron: "45 11 18,21,28 12 *"
+    - cron: "0,10,20,30,40,50 12 18,21,28 12 *"
+    - cron: "0 13-23 18,21,28 12 *"
+    - cron: "45 11 4 1 *"
+    - cron: "0,10,20,30,40,50 12 4 1 *"
+    - cron: "0 13-23 4 1 *"
   workflow_dispatch:
 
 concurrency:
@@ -39,8 +42,8 @@ jobs:
         run: |
           test "$(gh release view blog-agendado-2026-12 --json isDraft --jq .isDraft)" = "true"
           mkdir -p "$RUNNER_TEMP/mlc-blog-pacotes"
-          gh release download blog-agendado-2026-12 --pattern 'post-2026-12-*.zip' --dir "$RUNNER_TEMP/mlc-blog-pacotes"
-          unzip -t "$RUNNER_TEMP/mlc-blog-pacotes/post-2026-12-11.zip"
+          gh release download blog-agendado-2026-12 --pattern 'post-*.zip' --dir "$RUNNER_TEMP/mlc-blog-pacotes"
+          for pacote in "$RUNNER_TEMP"/mlc-blog-pacotes/post-*.zip; do unzip -t "$pacote"; done
 
       - name: Publicar artigos no horário e conferir o site
         env:

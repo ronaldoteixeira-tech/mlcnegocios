@@ -7,10 +7,28 @@ const siteRoot = path.resolve(__dirname, "..");
 const releaseTag = "blog-agendado-2026-12";
 const posts = [
   {
-    slug: "seguranca-energetica-preocupacao-que-ultrapassa-o-setor-eletrico",
-    image: "blog-seguranca-energetica-negocios.webp",
-    asset: "post-2026-12-11.zip",
-    publishAt: "2026-12-11T09:00:00-03:00"
+    slug: "energia-solar-mudancas-regulatorias-exigem-atencao-do-investidor",
+    image: "blog-energia-solar-legislacao.webp",
+    asset: "post-2026-12-18.zip",
+    publishAt: "2026-12-18T09:00:00-03:00"
+  },
+  {
+    slug: "el-nino-quando-a-instabilidade-climatica-se-transforma-em-prejuizo-financeiro",
+    image: "blog-el-nino-prejuizo-financeiro.webp",
+    asset: "post-2026-12-21.zip",
+    publishAt: "2026-12-21T09:00:00-03:00"
+  },
+  {
+    slug: "el-nino-e-o-preco-da-dependencia-quanto-custa-gerar-energia-com-combustiveis",
+    image: "blog-el-nino-custo-combustiveis.webp",
+    asset: "post-2026-12-28.zip",
+    publishAt: "2026-12-28T09:00:00-03:00"
+  },
+  {
+    slug: "bess-a-modernizacao-energetica-que-transforma-armazenamento-em-economia",
+    image: "blog-bess-modernizacao-economia.webp",
+    asset: "post-2027-01-04.zip",
+    publishAt: "2027-01-04T09:00:00-03:00"
   }
 ];
 
@@ -73,8 +91,8 @@ async function verifyPublished(duePosts) {
 async function main() {
   let now = process.env.BLOG_NOW ? new Date(process.env.BLOG_NOW) : new Date();
   if (!Number.isFinite(now.getTime())) throw new Error("BLOG_NOW inválido.");
-  if (now.getTime() >= Date.parse("2027-01-01T00:00:00-03:00")) {
-    console.log("Agenda de dezembro de 2026 encerrada.");
+  if (now.getTime() >= Date.parse("2027-02-01T00:00:00-03:00")) {
+    console.log("Agenda de dezembro de 2026 e janeiro de 2027 encerrada.");
     return;
   }
   const upcoming = posts.find((post) => {
